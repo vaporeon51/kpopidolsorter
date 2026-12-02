@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  if (document.documentElement?.hidden) return;
   const $ = (id) => document.getElementById(id);
   const dataset = dataSet[dataSetVersion];
   const catalog = dataset.characterData.map((item, id) => ({ ...item, id }));

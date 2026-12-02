@@ -2,6 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      (() => {
+        if (location.origin !== "https://vaporeon51.github.io" ||
+            location.hash.startsWith("#ranking=")) return;
+
+        function hasSavedIds(key) {
+          try {
+            const ids = JSON.parse(localStorage.getItem(key))?.ids;
+            return Array.isArray(ids) && ids.length > 0;
+          } catch {
+            return false;
+          }
+        }
+
+        if (hasSavedIds("bias-club-session-v1") || hasSavedIds("bias-club-lineup-v1")) return;
+        document.documentElement.hidden = true;
+        location.replace("https://bias.hannibee.art/sorter");
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
