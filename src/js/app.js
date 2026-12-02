@@ -38,6 +38,16 @@
     sorter = null,
     view = "setup";
   const key = "bias-club-session-v1", lineupKey = "bias-club-lineup-v1";
+  const previous = read(lineupKey);
+  if (
+    location.origin === "https://vaporeon51.github.io" &&
+    !location.hash.startsWith("#ranking=") &&
+    !validSession(read(key)) &&
+    !(Array.isArray(previous?.ids) && previous.ids.length > 0)
+  ) {
+    location.replace("https://bias.hannibee.art/sorter");
+    return;
+  }
   const escape = (value) =>
     String(value).replace(
       /[&<>"']/g,
@@ -710,7 +720,6 @@
       $("search").focus();
     }
   });
-  const previous = read(lineupKey);
   if (
     previous && ["idols", "groups"].includes(previous.mode) &&
     Array.isArray(previous.ids)

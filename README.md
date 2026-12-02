@@ -3,6 +3,12 @@ A web based character sorter. Allows users to run through a manual merge sort of
 
 The version in this repo is built for Kpop girl idols.
 
+## Where to play
+
+New visitors to the old GitHub Pages address are automatically sent to the [current sorter](https://bias.hannibee.art/sorter).
+
+The [classic sorter](https://vaporeon51.github.io/kpopidolsorter/) still opens for shared `#ranking=` links and for browsers with a saved classic sort or a nonempty lineup. To resume a local save, open the old address in the same browser you used to start it.
+
 ## Credits
  * [html2canvas](https://github.com/niklasvh/html2canvas/) for image generation.
  * [seedrandom](https://github.com/davidbau/seedrandom) for PRNG used in character array shuffling.
